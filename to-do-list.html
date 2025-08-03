@@ -1,0 +1,31 @@
+<body>
+  <div class="main-container">
+    <h1>Angular Todo List App</h1>
+    <hr>
+      <div class="input-group">
+        <form (ngSubmit)="adicionarTarefa()">
+
+          <input type="text" required placeholder="Digite a tarefa" name="tarefa" [(ngModel)]='tarefa'>
+          <button type="submit">Add+</button>
+        </form>
+
+      </div>
+        <div class="task-container">
+
+          <div class="task-item" *ngFor="let tarefa of Lista">
+            <p>{{tarefa}}</p>
+            <button id="concluida" (click)="marcarCompleta(tarefa)">✔️</button>
+            <button (click)="removerTarefa(tarefa)">🗑️</button>
+          </div>
+        </div>
+
+
+      <hr>
+      <h2>Completas</h2>
+      <div class="complete-task" *ngFor="let tarefaConcluida of ListaCompletas">
+        <p>{{tarefaConcluida}}</p>
+        <button (click)="removerTarefaConcluida(tarefaConcluida)">🗑️</button>
+      </div>
+  </div>
+
+</body>
